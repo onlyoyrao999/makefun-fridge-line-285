@@ -7,9 +7,9 @@ Writes one sentence (1-280 chars) to entry.txt in MAKEFUN_OUTPUT_DIR
 import os
 
 LINE = (
-    "I opened the fridge at midnight and stared at the same leftovers "
-    "I'd rejected at nine, quietly disappointed they hadn't used the "
-    "evening to become a better idea."
+    "I opened the fridge at midnight and convened a solemn summit with "
+    "a jar of pickles, half a lemon, and cheese that had outlived two "
+    "relationships, then adjourned for lack of a quorum."
 )
 
 
@@ -25,11 +25,12 @@ def validate(line):
 
 
 def main():
-    line = validate(LINE)
+    line = validate(LINE.strip())
+    assert 1 <= len(line) <= 280
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(line + "\n")
+        f.write(line.rstrip() + "\n")
 
 
 if __name__ == "__main__":
